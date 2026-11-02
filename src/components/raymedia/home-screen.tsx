@@ -188,7 +188,8 @@ function ContactUs() {
   if (!href) return null;
   return (
     <section className="mt-2 rounded-xl border border-line bg-card px-3 py-2">
-      <h2 className="text-[11px] font-semibold tracking-[0.14em] text-gold">CONTACT US</h2>
+      <h2 className="text-[11px] font-semibold tracking-[0.14em] text-gold">CONTACT RAYMEDIA</h2>
+      <p className="text-[11px] leading-4 text-muted">Advertising and new listings only. Not the business above.</p>
       <a
         href={href ?? undefined}
         target="_blank"
