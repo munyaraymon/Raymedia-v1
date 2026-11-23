@@ -267,7 +267,20 @@ export function AdminScreen({ directory }: { directory: Directory }) {
               <div className="mt-4 flex flex-col gap-3">
                 {slides.map((slide, index) => (
                   <fieldset key={slide.key} className="rounded-2xl border border-line bg-bg p-3">
-                    <legend className="px-1 text-xs font-semibold tracking-wide text-gold">Slide {index + 1}</legend>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-semibold tracking-wide text-gold">Slide {index + 1}</p>
+                      {slides.length > 1 ? (
+                        <button
+                          type="button"
+                          onClick={() => setSlides((current) => current.filter((_, item) => item !== index))}
+                          className="h-8 rounded-full border border-line px-3 text-xs font-semibold text-gold"
+                        >
+                          Delete slide
+                        </button>
+                      ) : (
+                        <span className="text-[11px] text-muted">Keep at least one slide</span>
+                      )}
+                    </div>
                     <label className="mt-2 block text-xs text-muted">
                       Image URL
                       <input
@@ -311,15 +324,6 @@ export function AdminScreen({ directory }: { directory: Directory }) {
                         className={`${fieldClass} mt-1`}
                       />
                     </label>
-                    {slides.length > 1 ? (
-                      <button
-                        type="button"
-                        onClick={() => setSlides((current) => current.filter((_, item) => item !== index))}
-                        className="mt-2 h-10 text-sm text-muted"
-                      >
-                        Remove slide
-                      </button>
-                    ) : null}
                   </fieldset>
                 ))}
               </div>
@@ -339,6 +343,7 @@ export function AdminScreen({ directory }: { directory: Directory }) {
                 </button>
               ) : null}
 
+              <p className="mt-3 text-xs text-muted">Delete takes the slide off this form. Tap save to take it off the site.</p>
               {bannerError ? <p className="mt-3 text-sm text-gold">{bannerError}</p> : null}
               {bannerNote ? <p className="mt-3 text-sm text-muted">{bannerNote}</p> : null}
               <button
