@@ -218,7 +218,7 @@ export const addBusiness = createServerFn({ method: "POST" })
         ${clip(data.area ?? "", 80)},
         ${clip(data.message ?? "", 300)},
         ${safeHttp(clip(data.imageUrl ?? "", 500))},
-        ${clip(data.description ?? "", 280)}
+        ${clip(data.description ?? "", 900)}
       )
     `;
     return readDirectory();
@@ -257,7 +257,7 @@ export const updateBusiness = createServerFn({ method: "POST" })
           area = ${clip(data.area ?? "", 80)},
           message = ${clip(data.message ?? "", 300)},
           image_url = ${safeHttp(clip(data.imageUrl ?? "", 500))},
-          description = ${clip(data.description ?? "", 280)}
+          description = ${clip(data.description ?? "", 900)}
       where id = ${id}
       returning id
     `;

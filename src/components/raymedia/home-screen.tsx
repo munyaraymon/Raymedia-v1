@@ -236,7 +236,7 @@ function BusinessList({
                 </div>
                 <h3 className="mt-1 text-lg font-semibold text-fg">{business.name}</h3>
                 {business.offer ? <p className="mt-1 text-sm font-medium text-gold">{business.offer}</p> : null}
-                {business.description ? <p className="mt-1 text-sm leading-relaxed text-muted">{business.description}</p> : null}
+                {business.description ? <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-muted">{business.description}</p> : null}
                 {business.area ? <p className="mt-1 text-sm text-muted">{business.area}</p> : null}
               </div>
             </div>

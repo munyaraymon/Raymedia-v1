@@ -407,8 +407,8 @@ export function AdminScreen({ directory }: { directory: Directory }) {
                 id="biz-description"
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
-                rows={3}
-                placeholder="What they do, or for a room: available now"
+                rows={8}
+                placeholder={"We fix damp and roof leaks fast\n- Interior and exterior painting\n\nLine breaks are kept."}
                 className="mt-1 w-full resize-none rounded-xl border border-line bg-surface px-3 py-2 text-base text-fg outline-none placeholder:text-muted focus:border-gold"
               />
               <label className="mt-3 block text-xs text-muted" htmlFor="biz-offer">
