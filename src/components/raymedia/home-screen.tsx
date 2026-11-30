@@ -241,61 +241,81 @@ function BusinessList({
   savedIds: number[];
   onToggleSaved: (id: number) => void;
 }) {
+  const [zoom, setZoom] = useState<string | null>(null);
   return (
-    <ul className="mt-4 flex flex-col gap-3">
-      {businesses.map((business) => {
-        const href = whatsappHref(business.whatsapp, business.message);
-        const visit = business.message.trim().startsWith("http") ? business.message.trim() : "";
-        const room = business.category === "property";
-        const saved = savedIds.includes(business.id);
-        return (
-          <li key={business.id} className="rounded-card border border-line bg-card px-4 py-4">
-            {business.imageUrl && room ? (
-              <img src={business.imageUrl} alt="" className="mb-3 h-36 w-full rounded-xl object-cover" />
-            ) : null}
-            <div className={business.imageUrl && !room ? "flex gap-3" : ""}>
-              {business.imageUrl && !room ? (
-                <img src={business.imageUrl} alt="" className="size-20 shrink-0 rounded-xl object-cover" />
-              ) : null}
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-2">
-                  <p className="text-xs font-medium tracking-wide text-gold">{categoryLabel(business.category)}</p>
-                  <button type="button" onClick={() => onToggleSaved(business.id)} className="text-xs font-semibold text-gold">
-                    {saved ? "Saved" : "Save"}
-                  </button>
-                </div>
-                <h3 className="mt-1 text-lg font-semibold text-fg">{business.name}</h3>
-                {business.offer ? <p className="mt-1 text-sm font-medium text-gold">{business.offer}</p> : null}
-                {business.description ? <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-muted">{business.description}</p> : null}
-                {business.area ? <p className="mt-1 text-sm text-muted">{business.area}</p> : null}
+    <>
+      <ul className="mt-4 flex flex-col gap-3">
+        {businesses.map((business) => {
+          const href = whatsappHref(business.whatsapp, business.message);
+          const visit = business.message.trim().startsWith("http") ? business.message.trim() : "";
+          const room = business.category === "property";
+          const saved = savedIds.includes(business.id);
+          const photo = business.imageUrl ? (
+            <button type="button" onClick={() => setZoom(business.imageUrl)} className={room ? "mb-3 block w-full" : "shrink-0"} aria-label="Enlarge photo">
+              <img
+                src={business.imageUrl}
+                alt=""
+                className={room ? "h-36 w-full rounded-xl object-cover" : "size-20 rounded-xl object-cover"}
+              />
+            </button>
+          ) : null;
+          return (
+            <li key={business.id} className="rounded-card border border-line bg-card px-4 py-4">
+              {room ? photo : null}
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-xs font-medium tracking-wide text-gold">{categoryLabel(business.category)}</p>
+                <button type="button" onClick={() => onToggleSaved(business.id)} className="text-xs font-semibold text-gold">
+                  {saved ? "Saved" : "Save"}
+                </button>
               </div>
-            </div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {href ? (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-11 items-center rounded-full bg-gold px-4 text-sm font-semibold text-ink"
-                >
-                  WhatsApp
-                </a>
+              <div className={photo && !room ? "mt-2 flex items-start gap-3" : ""}>
+                {room ? null : photo}
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-lg font-semibold text-fg">{business.name}</h3>
+                  {business.offer ? <p className="mt-1 text-sm font-medium text-gold">{business.offer}</p> : null}
+                </div>
+              </div>
+              {business.description ? (
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted">{business.description}</p>
               ) : null}
-              {visit ? (
-                <a
-                  href={visit}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-11 items-center rounded-full border border-gold px-4 text-sm font-semibold text-gold"
-                >
-                  Open offer
-                </a>
-              ) : null}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+              {business.area ? <p className="mt-1 text-sm text-muted">{business.area}</p> : null}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {href ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-11 items-center rounded-full bg-gold px-4 text-sm font-semibold text-ink"
+                  >
+                    WhatsApp
+                  </a>
+                ) : null}
+                {visit ? (
+                  <a
+                    href={visit}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-11 items-center rounded-full border border-gold px-4 text-sm font-semibold text-gold"
+                  >
+                    Open offer
+                  </a>
+                ) : null}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {zoom ? (
+        <button
+          type="button"
+          onClick={() => setZoom(null)}
+          className="fixed inset-0 z-50 grid place-items-center bg-black/80 px-4"
+          aria-label="Close photo"
+        >
+          <img src={zoom} alt="" className="max-h-[75dvh] w-3/4 rounded-xl object-contain" />
+        </button>
+      ) : null}
+    </>
   );
 }
 
