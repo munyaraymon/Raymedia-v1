@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ChevronLeft } from "lucide-react";
+import { ChevronDown, ChevronLeft } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CategoryGlyph, SearchGlyph } from "@/components/raymedia/icons";
 import { SponsorBanner } from "@/components/raymedia/banner";
@@ -174,12 +174,42 @@ export function HomeScreen({
         <ContactUs />
       </div>
 
+      <MoreBelow />
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg">
         <div className="mx-auto w-full max-w-[440px] px-3 py-2">
           <SponsorBanner slides={directory.slides} intervalSeconds={directory.intervalSeconds} docked />
         </div>
       </div>
     </div>
+  );
+}
+
+function MoreBelow() {
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      setMore(left > 80);
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(document.body);
+    window.addEventListener("scroll", check, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", check);
+    };
+  }, []);
+  if (!more) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => window.scrollBy({ top: Math.round(window.innerHeight * 0.7), behavior: "smooth" })}
+      className="fixed bottom-48 left-1/2 z-40 grid size-9 -translate-x-1/2 place-items-center rounded-full border border-gold bg-bg text-gold shadow-lg"
+      aria-label="More below"
+    >
+      <ChevronDown className="size-5" aria-hidden="true" />
+    </button>
   );
 }
 
