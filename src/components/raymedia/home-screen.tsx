@@ -205,7 +205,7 @@ function MoreBelow() {
     <button
       type="button"
       onClick={() => window.scrollBy({ top: Math.round(window.innerHeight * 0.7), behavior: "smooth" })}
-      className="fixed bottom-48 left-1/2 z-40 grid size-9 -translate-x-1/2 place-items-center rounded-full border border-gold bg-bg text-gold shadow-lg"
+      className="fixed bottom-48 right-2 z-40 grid size-8 place-items-center rounded-full border border-gold bg-bg text-gold shadow-lg"
       aria-label="More below"
     >
       <ChevronDown className="size-5" aria-hidden="true" />
